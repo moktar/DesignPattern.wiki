@@ -1,4 +1,4 @@
-**Welcome to the DisignPattern wiki!**
+**Welcome to the Design Pattern wiki!**
 
 **# Design Patterns in Java**
 A design patterns are **well-proved** solution for solving the specific problem/task.

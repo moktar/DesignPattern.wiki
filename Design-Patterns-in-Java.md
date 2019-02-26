@@ -1,73 +1,26 @@
 **Welcome to the Design Pattern wiki!**
 
-**# Design Patterns in Java**
-A design patterns are **well-proved** solution for solving the specific problem/task.
-Now, a question will be arising in your mind what kind of specific problem? Let me explain by taking an example.
+# * Creational Pattern
+## 1. Factory Method Pattern
 
-**Problem Given:**
-Suppose you want to create a class for which only a single instance (or object) should be created and that single object can be used by all other classes.
+A Factory Pattern or Factory Method Pattern says that just **define an interface or abstract class for creating an object but let the subclasses decide which class to instantiate**. In other words, subclasses are responsible to create the instance of the class.
 
-**Solution**:
-Singleton design pattern is the best solution of above specific problem. So, every design pattern has **some specification or set of rules** for solving the problems. What are those specifications, you will see later in the types of design patterns.
+The Factory Method Pattern is also known as **Virtual Constructor**.
 
-But remember one-thing, design patterns are programming language independent strategies for solving the common object-oriented design problems. That means, a design pattern represents an idea, not a particular implementation.
+**Advantage of Factory Design Pattern**
 
-By using the design patterns you can make your code more flexible, reusable and maintainable. It is the most important part because java internally follows design patterns.
+* Factory Method Pattern allows the sub-classes to choose the type of objects to create.
+* It promotes the loose-coupling by eliminating the need to bind application-specific classes into the code. That means the code interacts solely with the resultant interface or abstract class, so that it will work with any classes that implement that interface or that extends that abstract class.
 
-To become a professional software developer, you must know at least some popular solutions (i.e. design patterns) to the coding problems.
+**Usage of Factory Design Pattern**
 
-**Advantage of design pattern:**
-* They are reusable in multiple projects.
-* They provide the solutions that help to define the system architecture.
-* They capture the software engineering experiences.
-* They provide transparency to the design of an application.
-* They are well-proved and testified solutions since they have been built upon the knowledge and experience of expert software developers.
-* Design patterns don?t guarantee an absolute solution to a problem. They provide clarity to the system architecture and the possibility of building a better system.
+* When a class doesn't know what sub-classes will be required to create
+* When a class wants that its sub-classes specify the objects to be created.
+* When the parent classes choose the creation of objects to its sub-classes.
 
-**When should we use the design patterns?**
+**UML for Factory Method Pattern**
 
-We must use the design patterns during the analysis and requirement phase of SDLC(Software Development Life Cycle).
-Design patterns ease the analysis and requirement phase of SDLC by providing information based on prior hands-on experiences.
+* We are going to create a Plan abstract class and concrete classes that extends the Plan abstract class. A factory class GetPlanFactory is defined as a next step.
+* GenerateBill class will use GetPlanFactory to get a Plan object. It will pass information (DOMESTICPLAN / COMMERCIALPLAN / INSTITUTIONALPLAN) to GetPalnFactory to get the type of object it needs.
 
-**Categorization of design patterns:**
-Basically, design patterns are categorized into two parts:
-
-* Core Java (or JSE) Design Patterns.
-* JEE Design Patterns.
-
-**Core Java Design Patterns**
-
-In core java, there are mainly three types of design patterns, which are further divided into their sub-parts
-
-**Creational Design Pattern**
-
-1. Factory Pattern
-1. Abstract Factory Pattern
-1. Singleton Pattern
-1. Prototype Pattern
-1. Builder Pattern.
-
-**Structural Design Pattern**
-
-1. Adapter Pattern
-1. Bridge Pattern
-1. Composite Pattern
-1. Decorator Pattern
-1. Facade Pattern
-1. Flyweight Pattern
-1. Proxy Pattern
-
-**Behavioral Design Pattern**
-
-1. Chain Of Responsibility Pattern
-1. Command Pattern
-1. Interpreter Pattern
-1. Iterator Pattern
-1. Mediator Pattern
-1. Memento Pattern
-1. Observer Pattern
-1. State Pattern
-1. Strategy Pattern
-1. Template Pattern
-1. Visitor Pattern
-
+![](https://www.javatpoint.com/images/designpattern/factorymethod.jpg)

@@ -30,3 +30,62 @@ To create the singleton class, we need to have static member of class, private c
 ### Understanding early Instantiation of Singleton Pattern
 
 In such case, we create the instance of the class at the time of declaring the static data member, so instance of the class is created at the time of classloading.
+
+Let's see the example of singleton design pattern using early instantiation.
+
+class A{  
+ private static A obj=new A();//Early, instance will be created at load time  
+ private A(){}  
+   
+ public static A getA(){  
+  return obj;  
+ }  
+  
+ public void doSomething(){  
+ //write your code  
+ }  
+}  
+
+### Understanding lazy Instantiation of Singleton Pattern
+
+In such case, we create the instance of the class in synchronized method or synchronized block, so instance of the class is created when required.
+
+Let's see the simple example of singleton design pattern using lazy instantiation.
+
+class A{  
+ private static A obj;  
+ private A(){}  
+   
+ public static A getA(){  
+   if (obj == null){  
+      synchronized(Singleton.class){  
+        if (obj == null){  
+            obj = new Singleton();//instance will be created at request time  
+        }  
+    }              
+    }  
+  return obj;  
+ }  
+  
+ public void doSomething(){  
+ //write your code  
+ }  
+}  
+
+### Significance of Classloader in Singleton Pattern
+
+If singleton class is loaded by two classloaders, two instance of singleton class will be created, one for each classloader.
+
+### Significance of Serialization in Singleton Pattern
+
+If singleton class is Serializable, you can serialize the singleton instance. Once it is serialized, you can deserialize it but it will not return the singleton object.
+
+To resolve this issue, you need to override the readResolve() method that enforces the singleton. It is called just after the object is deserialized. It returns the singleton object.
+
+public class A implements Serializable {  
+        //your code of singleton  
+        protected Object readResolve() {  
+            return getA();  
+        }  
+  
+}  
